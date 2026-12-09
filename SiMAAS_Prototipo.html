@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiMAAS | DPERO</title>
+<style>
+:root{
+ --navy:#064b35;--navy2:#086344;--blue:#287b58;--teal:#15965f;
+ --bg:#f3f6fa;--panel:#fff;--line:#e3e9f0;--text:#233247;--muted:#718096;
+ --green:#16834f;--amber:#b68b32;--red:#bd4c4c;--purple:#7657a5;
+ --shadow:0 8px 24px rgba(25,48,78,.07);--radius:14px;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text)}
+button,input,select,textarea{font:inherit} button{cursor:pointer}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:248px;background:linear-gradient(180deg,var(--navy),#033a29);color:#fff;padding:22px 14px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;gap:11px;align-items:center;padding:4px 9px 22px;border-bottom:1px solid #ffffff20}
+.brandmark{width:42px;height:42px;border-radius:12px;background:#ffffff18;display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:-1px;border:1px solid #ffffff35}
+.brand strong{display:block;font-size:15px;letter-spacing:.3px}.brand small{color:#b9c9dc;font-size:10px;letter-spacing:1.1px}
+.navlabel{color:#8fa8c3;font-size:10px;font-weight:700;letter-spacing:1.3px;padding:22px 11px 8px}
+.nav button{width:100%;border:0;background:transparent;color:#d5e0ec;text-align:left;padding:11px 12px;border-radius:9px;display:flex;gap:12px;align-items:center;font-size:13px;margin:2px 0}
+.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}
+.sidefoot{margin-top:auto;padding:14px 10px;color:#a9bdd2;font-size:11px;line-height:1.6;border-top:1px solid #ffffff20}
+.main{min-width:0;flex:1}
+.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}
+.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}
+.topright{display:flex;align-items:center;gap:13px}.pilot{background:#fff7e8;color:#98651a;border:1px solid #f2dfb7;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.avatar{width:34px;height:34px;background:#edf5ef;color:var(--navy);border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+.content{padding:28px 30px 45px;max-width:1500px;margin:auto}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:23px}
+.eyebrow{color:var(--teal);font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:7px}
+h1{font-size:25px;margin:0 0 7px;color:#182e49;letter-spacing:-.5px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.5}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700}
+.btn.primary{background:var(--navy2);border-color:var(--navy2);color:white}.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}.btn:hover{filter:brightness(.97)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:19px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;box-shadow:var(--shadow)}
+.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:600}
+.staticon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#edf3f9;font-size:16px}
+.statnum{font-size:27px;font-weight:800;color:#1a3453;margin:12px 0 4px;letter-spacing:-1px}
+.statnote{font-size:10px;color:var(--muted)}.statnote strong{color:var(--green)}
+.grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:15px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.cardhead{padding:17px 19px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #edf0f4}
+.cardhead h3{font-size:14px;margin:0;color:#1c3553}.cardhead small{font-size:10px;color:var(--muted)}
+.cardbody{padding:17px 19px}
+.bars{display:flex;flex-direction:column;gap:14px}
+.barline{display:grid;grid-template-columns:145px 1fr 30px;gap:10px;align-items:center;font-size:11px}
+.bartrack{height:9px;border-radius:20px;background:#edf1f5;overflow:hidden}.barfill{height:100%;border-radius:20px;background:linear-gradient(90deg,#08764b,#31a66a)}
+.barval{text-align:right;font-weight:700;color:#43566d}
+.statuslist{display:flex;flex-direction:column;gap:13px}
+.statusrow{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.statusleft{display:flex;align-items:center;gap:9px}.dot{width:8px;height:8px;border-radius:50%;background:#9aa9b8}
+.dot.green{background:#26976b}.dot.amber{background:#d69a37}.dot.red{background:#c85c5c}.dot.blue{background:#4c82bb}.dot.purple{background:#8765b5}
+.statusrow strong{font-size:13px}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}
+th{text-align:left;color:#77869a;font-size:10px;text-transform:uppercase;letter-spacing:.55px;background:#fafbfd;padding:12px 13px;border-bottom:1px solid var(--line)}
+td{padding:13px;border-bottom:1px solid #edf0f4;color:#34465c}
+tbody tr:hover{background:#fafcff}
+.link{border:0;background:none;color:#2868a8;font-weight:700;padding:0;text-align:left}
+.badge{display:inline-flex;align-items:center;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.2px}
+.b-green{background:#e8f5ef;color:#23734f}.b-amber{background:#fff4df;color:#94651c}.b-red{background:#fdecec;color:#a64040}.b-blue{background:#eaf2fb;color:#315f91}.b-purple{background:#f1ebfa;color:#674b96}.b-gray{background:#edf0f4;color:#5e6d7e}
+.notice{padding:13px 15px;border-radius:10px;background:#f0f6fb;border:1px solid #dce9f4;color:#49627d;font-size:11px;line-height:1.55;margin-bottom:15px}
+.notice strong{color:#274d73}
+.notice.warn{background:#fff8eb;border-color:#f1e3c4;color:#795b2d}
+.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 17px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.field,.filters input,.filters select{border:1px solid #dce3eb;border-radius:8px;background:#fff;padding:9px 10px;font-size:11px;color:#33465c;outline:none}
+.filters input{min-width:210px}.field:focus,.filters input:focus,.filters select:focus{border-color:#6c9bc5;box-shadow:0 0 0 3px #2868a812}
+.section{display:none}.section.active{display:block}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.formgroup{display:flex;flex-direction:column;gap:6px}.formgroup.full{grid-column:1/-1}
+.formgroup label{font-size:10px;font-weight:800;color:#63758b;text-transform:uppercase;letter-spacing:.5px}
+.formgroup input,.formgroup select,.formgroup textarea{width:100%;border:1px solid #dce3eb;border-radius:8px;padding:11px;font-size:12px;color:#263a52;background:white}
+.formgroup textarea{min-height:80px;resize:vertical}
+.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}
+.timeline{display:flex;flex-direction:column;gap:0}
+.event{display:grid;grid-template-columns:22px 1fr;gap:10px;position:relative;padding-bottom:17px}
+.event:not(:last-child):before{content:"";position:absolute;left:8px;top:17px;bottom:0;width:1px;background:#dce5ee}
+.eventmark{width:17px;height:17px;border-radius:50%;background:#e8f1f8;border:4px solid #6b9cc2;z-index:1}
+.event strong{font-size:11px}.event p{margin:4px 0;color:#718096;font-size:10px;line-height:1.5}
+.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}
+.modalback{display:none;position:fixed;inset:0;background:#12243c80;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modalback.open{display:flex}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 25px 80px #0003}
+.modalhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modalhead h3{margin:0;font-size:16px}.x{border:0;background:#f0f3f7;border-radius:8px;width:30px;height:30px;font-size:18px}
+.modalbody{padding:21px}.toast{position:fixed;right:22px;bottom:22px;background:#173654;color:#fff;padding:13px 17px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;z-index:40;display:none}
+.integration{display:grid;grid-template-columns:1fr 54px 1fr;align-items:center;gap:12px}
+.endpoint{border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.endpoint .symbol{font-size:25px;margin-bottom:7px}.endpoint strong{display:block;font-size:13px}.endpoint small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.4}
+.arrow{font-size:22px;text-align:center;color:var(--teal)}
+.kpirow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{background:#f7f9fb;border-radius:10px;padding:13px}.kpi b{font-size:20px;color:#1b3c60;display:block}.kpi span{font-size:10px;color:var(--muted)}
+.footer{text-align:center;color:#9aa6b5;font-size:10px;margin-top:25px}
+@media(max-width:1000px){.sidebar{width:210px}.stats{grid-template-columns:repeat(2,1fr)}.grid2,.two{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{width:64px;padding:14px 7px}.brand{padding:4px 3px 18px}.brand div:last-child,.navlabel,.nav button span:not(.ico),.sidefoot{display:none}.nav button{justify-content:center;padding:12px 5px}.topbar{padding:0 15px}.content{padding:20px 14px}.pagehead{flex-direction:column}.stats{gap:8px}.stat{padding:13px}.statnum{font-size:22px}.formgrid{grid-template-columns:1fr}.formgroup.full{grid-column:auto}.barline{grid-template-columns:105px 1fr 25px}.integration{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">AF</div><div><strong>SiMAAS</strong><small>DPERO · SAÚDE</small></div></div>
+ <div class="navlabel">GESTÃO</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span><span>Painel geral</span></button>
+  <button data-page="demands"><span class="ico">▤</span><span>Demandas de saúde</span></button>
+  <button data-page="new"><span class="ico">＋</span><span>Nova demanda</span></button>
+  <button data-page="regulation"><span class="ico">⌁</span><span>Regulação e filas</span></button>
+  <button data-page="inbox"><span class="ico">↔</span><span>Interlocução SESAU</span></button>
+  <button data-page="reports"><span class="ico">▥</span><span>Relatórios e indicadores</span></button>
+ </nav>
+ <div class="navlabel">ADMINISTRAÇÃO</div>
+ <nav class="nav">
+  <button data-page="units"><span class="ico">⌂</span><span>Núcleos participantes</span></button>
+  <button data-page="settings"><span class="ico">⚙</span><span>Configurações</span></button>
+ </nav>
+ <div class="sidefoot">Protótipo demonstrativo<br>Dados inteiramente fictícios<br>Versão 0.2 · Novembro/2026</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">DPERO <span style="color:#b6c1cd">/</span> <b id="crumb">Painel geral</b></div><div class="topright"><span class="pilot">● AMBIENTE DE DEMONSTRAÇÃO</span><div class="avatar">SI</div></div></header>
+ <div class="content">
+  <section class="section active" id="page-dashboard">
+   <div class="pagehead"><div><div class="eyebrow">Visão estratégica · SIAE</div><h1>Painel geral</h1><div class="subtitle">Acompanhamento das demandas de saúde dos Núcleos participantes do projeto-piloto.</div></div><div class="actions"><button class="btn" onclick="navigate('reports')">Ver indicadores</button><button class="btn primary" onclick="navigate('new')">＋ Nova demanda</button></div></div>
+   <div class="notice"><strong>Projeto-piloto do interior:</strong> ambiente demonstrativo para gestão de solicitações, articulação administrativa com a SESAU e acompanhamento até a solução. Os dados apresentados são fictícios.</div>
+   <div class="stats">
+    <div class="stat"><div class="stathead">Demandas cadastradas <span class="staticon">▤</span></div><div class="statnum" id="stat-total">128</div><div class="statnote">No projeto-piloto</div></div>
+    <div class="stat"><div class="stathead">Em análise na SESAU <span class="staticon">◷</span></div><div class="statnum" id="stat-sesau">34</div><div class="statnote">Aguardando retorno administrativo</div></div>
+    <div class="stat"><div class="stathead">Resolvidas administrativamente <span class="staticon">✓</span></div><div class="statnum" id="stat-done">61</div><div class="statnote"><strong>47,7%</strong> das demandas demonstrativas</div></div>
+    <div class="stat"><div class="stathead">Pendências identificadas <span class="staticon">!</span></div><div class="statnum" id="stat-pending">12</div><div class="statnote">Exigem providência ou complementação</div></div>
+   </div>
+   <div class="grid2">
+    <div class="card"><div class="cardhead"><h3>Demandas por tipo de serviço</h3><small>Distribuição demonstrativa</small></div><div class="cardbody"><div class="bars" id="type-bars"></div></div></div>
+    <div class="card"><div class="cardhead"><h3>Situação das demandas</h3><small>Visão consolidada</small></div><div class="cardbody"><div class="statuslist" id="status-summary"></div></div></div>
+   </div>
+   <div class="card"><div class="cardhead"><h3>Demandas que exigem acompanhamento</h3><button class="link" onclick="navigate('demands')">Ver todas →</button></div><div class="tablewrap"><table><thead><tr><th>Protocolo</th><th>Assistido</th><th>Núcleo</th><th>Serviço</th><th>Situação</th><th>Atualização</th></tr></thead><tbody id="recent-table"></tbody></table></div></div>
+   <div class="footer">SiMAAS · DPERO · Protótipo demonstrativo, sem conexão com sistemas oficiais.</div>
+  </section>
+
+  <section class="section" id="page-demands">
+   <div class="pagehead"><div><div class="eyebrow">Gestão operacional</div><h1>Demandas de saúde</h1><div class="subtitle">Registro, pesquisa e acompanhamento individual das solicitações.</div></div><button class="btn primary" onclick="navigate('new')">＋ Cadastrar demanda</button></div>
+   <div class="card"><div class="toolbar"><div class="filters"><input id="search-demand" placeholder="Buscar protocolo, assistido ou município..." oninput="renderDemands()"><select id="filter-status" onchange="renderDemands()"><option value="">Todas as situações</option><option>Em triagem</option><option>Encaminhada à SESAU</option><option>Em análise na SESAU</option><option>Pendência documental</option><option>Agendada</option><option>Atendimento realizado</option><option>Encerrada</option></select><select id="filter-type" onchange="renderDemands()"><option value="">Todos os serviços</option><option>Consulta especializada</option><option>Exame</option><option>Cirurgia eletiva</option><option>Internação/transferência</option><option>Tratamento especializado</option></select></div><span class="subtitle" id="demand-count">128 registros</span></div><div class="tablewrap"><table><thead><tr><th>Protocolo</th><th>Assistido</th><th>Município</th><th>Serviço</th><th>Data</th><th>Situação</th><th>Responsável</th></tr></thead><tbody id="demand-table"></tbody></table></div></div>
+  </section>
+
+  <section class="section" id="page-new">
+   <div class="pagehead"><div><div class="eyebrow">Atendimento no Núcleo</div><h1>Nova demanda de saúde</h1><div class="subtitle">Cadastre a solicitação para iniciar o acompanhamento administrativo.</div></div></div>
+   <div class="notice warn"><strong>Atenção:</strong> utilize apenas dados fictícios nesta demonstração. A versão institucional deverá possuir autenticação, controle de acesso e ambiente seguro para dados pessoais e dados sensíveis de saúde.</div>
+   <div class="card"><div class="cardhead"><h3>Identificação e solicitação</h3><small>Campos com * são obrigatórios</small></div><div class="cardbody">
+    <form id="new-form" onsubmit="saveDemand(event)"><div class="formgrid">
+     <div class="formgroup"><label>Nome do assistido *</label><input id="f-name" required placeholder="Nome fictício"></div>
+     <div class="formgroup"><label>CPF ou identificador interno</label><input id="f-id" placeholder="Não inserir dado real no protótipo"></div>
+     <div class="formgroup"><label>Município / Núcleo *</label><select id="f-unit" required><option value="">Selecione</option><option>Ariquemes</option><option>Buritis</option><option>Cacoal</option><option>Guajará-Mirim</option><option>Jaru</option><option>Ji-Paraná</option><option>Machadinho do Oeste</option><option>Ouro Preto do Oeste</option><option>Rolim de Moura</option><option>Vilhena</option><option>Porto Velho (piloto futuro)</option></select></div>
+     <div class="formgroup"><label>Tipo de serviço *</label><select id="f-type" required><option value="">Selecione</option><option>Consulta especializada</option><option>Exame</option><option>Cirurgia eletiva</option><option>Internação/transferência</option><option>Tratamento especializado</option></select></div>
+     <div class="formgroup"><label>Especialidade / procedimento *</label><input id="f-procedure" required placeholder="Ex.: consulta com cardiologista"></div>
+     <div class="formgroup"><label>Órgão/fluxo provável</label><select id="f-flow"><option>SESAU / CREG – confirmar competência</option><option>Gestão municipal – verificar encaminhamento</option><option>Rede estadual / hospitalar</option><option>Não identificado – triagem necessária</option></select></div>
+     <div class="formgroup"><label>Data da solicitação original</label><input id="f-date" type="date"></div>
+     <div class="formgroup"><label>Prioridade informada na documentação</label><select id="f-priority"><option>Não classificada</option><option>Rotina</option><option>Prioritária – conforme avaliação clínica</option><option>Urgente – encaminhar fluxo assistencial próprio</option></select></div>
+     <div class="formgroup full"><label>Resumo da necessidade *</label><textarea id="f-summary" required placeholder="Descreva objetivamente a demanda, sem inserir dados clínicos excessivos."></textarea></div>
+     <div class="formgroup full"><label>Documentos apresentados</label><input id="f-docs" placeholder="Ex.: encaminhamento médico, comprovante de solicitação"></div>
+    </div><div class="formactions"><button type="button" class="btn" onclick="navigate('demands')">Cancelar</button><button class="btn primary" type="submit">Salvar demanda</button></div></form>
+   </div></div>
+  </section>
+
+  <section class="section" id="page-regulation">
+   <div class="pagehead"><div><div class="eyebrow">Acompanhamento assistencial</div><h1>Regulação e filas</h1><div class="subtitle">Visão de acompanhamento das solicitações e dos gargalos administrativos.</div></div></div>
+   <div class="notice"><strong>Importante:</strong> este painel simula informações que poderão ser consultadas ou recebidas da SESAU mediante acordo, autorização e integração. Não representa consulta real ao SISREG ou REGULA-RO.</div>
+   <div class="stats">
+    <div class="stat"><div class="stathead">Aguardando análise <span class="staticon">◷</span></div><div class="statnum">34</div><div class="statnote">Solicitações encaminhadas</div></div>
+    <div class="stat"><div class="stathead">Com pendência <span class="staticon">!</span></div><div class="statnum">12</div><div class="statnote">Documentação ou informação</div></div>
+    <div class="stat"><div class="stathead">Agendamentos confirmados <span class="staticon">▣</span></div><div class="statnum">29</div><div class="statnote">No conjunto demonstrativo</div></div>
+    <div class="stat"><div class="stathead">Sem atualização recente <span class="staticon">◴</span></div><div class="statnum">8</div><div class="statnote">Requerem verificação</div></div>
+   </div>
+   <div class="grid2">
+    <div class="card"><div class="cardhead"><h3>Demandas por situação na regulação</h3><small>Dados fictícios</small></div><div class="cardbody"><div class="bars"><div class="barline"><span>Em análise</span><div class="bartrack"><div class="barfill" style="width:68%"></div></div><b class="barval">34</b></div><div class="barline"><span>Pendência</span><div class="bartrack"><div class="barfill" style="width:24%;background:#d69a37"></div></div><b class="barval">12</b></div><div class="barline"><span>Agendadas</span><div class="bartrack"><div class="barfill" style="width:58%;background:#23865b"></div></div><b class="barval">29</b></div><div class="barline"><span>Sem atualização</span><div class="bartrack"><div class="barfill" style="width:16%;background:#bd4c4c"></div></div><b class="barval">8</b></div></div></div></div>
+    <div class="card"><div class="cardhead"><h3>Dados regulatórios a solicitar à SESAU</h3></div><div class="cardbody"><div class="statuslist"><div class="statusrow"><span>Identificador da solicitação</span><span class="badge b-blue">Essencial</span></div><div class="statusrow"><span>Data de inserção na fila</span><span class="badge b-blue">Essencial</span></div><div class="statusrow"><span>Status e pendências</span><span class="badge b-blue">Essencial</span></div><div class="statusrow"><span>Classificação de risco</span><span class="badge b-amber">Conforme perfil</span></div><div class="statusrow"><span>Previsão / oferta de vaga</span><span class="badge b-amber">Quando disponível</span></div><div class="statusrow"><span>Histórico de movimentações</span><span class="badge b-amber">A pactuar</span></div></div></div></div>
+   </div>
+   <div class="card"><div class="cardhead"><h3>Solicitações com acompanhamento prioritário</h3><small>Exemplos demonstrativos</small></div><div class="tablewrap"><table><thead><tr><th>Protocolo</th><th>Município</th><th>Procedimento</th><th>Data de entrada</th><th>Situação</th><th>Ação sugerida</th></tr></thead><tbody><tr><td>SMA-2026-00124</td><td>Ji-Paraná</td><td>Ressonância magnética</td><td>18/08/2026</td><td><span class="badge b-amber">Sem atualização</span></td><td>Solicitar informação</td></tr><tr><td>SMA-2026-00118</td><td>Vilhena</td><td>Consulta cardiologia</td><td>02/09/2026</td><td><span class="badge b-red">Pendência documental</span></td><td>Orientar complementação</td></tr><tr><td>SMA-2026-00109</td><td>Ariquemes</td><td>Cirurgia ortopédica</td><td>12/09/2026</td><td><span class="badge b-blue">Em análise</span></td><td>Aguardar retorno técnico</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="section" id="page-inbox">
+   <div class="pagehead"><div><div class="eyebrow">Canal institucional</div><h1>Interlocução com a SESAU</h1><div class="subtitle">Ambiente demonstrativo de envio, recebimento e acompanhamento das solicitações.</div></div><button class="btn primary" onclick="toast('No sistema real, o envio dependerá de integração ou canal pactuado com a SESAU.')">＋ Nova comunicação</button></div>
+   <div class="notice warn"><strong>Conexão simulada:</strong> nenhuma mensagem é enviada à SESAU nesta versão. O módulo demonstra como poderá funcionar o canal institucional após acordo de cooperação e definição dos responsáveis.</div>
+   <div class="card" style="margin-bottom:15px"><div class="cardhead"><h3>Arquitetura de interlocução proposta</h3><small>Dois ambientes, responsabilidades distintas</small></div><div class="cardbody"><div class="integration"><div class="endpoint"><div class="symbol">🏛️</div><strong>DPERO · SiMAAS</strong><small>Cadastro, instrução, encaminhamento e acompanhamento das demandas pelos Núcleos e pela SIAE.</small></div><div class="arrow">⇄</div><div class="endpoint"><div class="symbol">🏥</div><strong>SESAU · Regulação</strong><small>Recebimento, análise técnica, consulta aos sistemas oficiais, providências e resposta administrativa.</small></div></div></div></div>
+   <div class="card"><div class="cardhead"><h3>Caixa de entrada e histórico</h3><span class="badge b-amber">Demonstração</span></div><div class="tablewrap"><table><thead><tr><th>Protocolo</th><th>Origem</th><th>Assunto</th><th>Data</th><th>Resposta / situação</th><th>Prazo pactuado</th></tr></thead><tbody><tr><td>SMA-2026-00118</td><td>Vilhena</td><td>Complementação de documentos</td><td>12/11/2026</td><td><span class="badge b-amber">Aguardando Núcleo</span></td><td>A definir</td></tr><tr><td>SMA-2026-00109</td><td>Ariquemes</td><td>Consulta sobre regulação cirúrgica</td><td>11/11/2026</td><td><span class="badge b-blue">Em análise SESAU</span></td><td>A pactuar</td></tr><tr><td>SMA-2026-00102</td><td>Ji-Paraná</td><td>Confirmação de agendamento</td><td>10/11/2026</td><td><span class="badge b-green">Agendamento informado</span></td><td>Respondido</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="section" id="page-reports">
+   <div class="pagehead"><div><div class="eyebrow">Inteligência gerencial</div><h1>Relatórios e indicadores</h1><div class="subtitle">Indicadores para avaliar resolutividade, tempo de resposta e contribuição à redução da judicialização.</div></div><button class="btn" onclick="window.print()">Imprimir painel</button></div>
+   <div class="stats"><div class="stat"><div class="stathead">Taxa de solução administrativa</div><div class="statnum">47,7%</div><div class="statnote">Exemplo: 61 de 128 demandas</div></div><div class="stat"><div class="stathead">Encaminhadas à SESAU</div><div class="statnum">82</div><div class="statnote">Exemplo demonstrativo</div></div><div class="stat"><div class="stathead">Agendamentos confirmados</div><div class="statnum">29</div><div class="statnote">Não equivale a atendimento realizado</div></div><div class="stat"><div class="stathead">Demandas judicializadas</div><div class="statnum">9</div><div class="statnote">Acompanhar evolução no piloto</div></div></div>
+   <div class="grid2"><div class="card"><div class="cardhead"><h3>Demandas por Núcleo</h3><small>Exemplo</small></div><div class="cardbody"><div class="bars"><div class="barline"><span>Ji-Paraná</span><div class="bartrack"><div class="barfill" style="width:88%"></div></div><b class="barval">24</b></div><div class="barline"><span>Ariquemes</span><div class="bartrack"><div class="barfill" style="width:72%"></div></div><b class="barval">20</b></div><div class="barline"><span>Vilhena</span><div class="bartrack"><div class="barfill" style="width:60%"></div></div><b class="barval">17</b></div><div class="barline"><span>Cacoal</span><div class="bartrack"><div class="barfill" style="width:49%"></div></div><b class="barval">14</b></div><div class="barline"><span>Guajará-Mirim</span><div class="bartrack"><div class="barfill" style="width:34%"></div></div><b class="barval">9</b></div></div></div></div><div class="card"><div class="cardhead"><h3>Indicadores a monitorar</h3></div><div class="cardbody"><div class="statuslist"><div class="statusrow"><span>Tempo médio até primeira resposta</span><strong>A apurar</strong></div><div class="statusrow"><span>Tempo entre solicitação e agendamento</span><strong>A apurar</strong></div><div class="statusrow"><span>Percentual de solução administrativa</span><strong>A apurar</strong></div><div class="statusrow"><span>Demandas com pendência documental</span><strong>A apurar</strong></div><div class="statusrow"><span>Judicialização após tentativa administrativa</span><strong>A apurar</strong></div><div class="statusrow"><span>Procedimentos efetivamente realizados</span><strong>A apurar</strong></div></div></div></div></div>
+   <div class="notice"><strong>Critério de avaliação:</strong> distinguir demanda encaminhada, resposta recebida, agendamento confirmado e atendimento efetivamente realizado. A redução da fila geral do SUS deverá ser medida com dados fornecidos pela SESAU e não apenas pelo volume de casos da DPERO.</div>
+  </section>
+
+  <section class="section" id="page-units">
+   <div class="pagehead"><div><div class="eyebrow">Projeto-piloto</div><h1>Núcleos participantes</h1><div class="subtitle">Cadastro demonstrativo das unidades que poderão integrar a primeira fase do SiMAAS.</div></div></div>
+   <div class="card"><div class="cardhead"><h3>Unidades e abrangência</h3><small>Seleção a definir pela Administração</small></div><div class="tablewrap"><table><thead><tr><th>Núcleo</th><th>Região</th><th>Participação</th><th>Demandas demonstrativas</th><th>Responsável local</th></tr></thead><tbody><tr><td>Ji-Paraná</td><td>Região Central</td><td><span class="badge b-green">Piloto sugerido</span></td><td>24</td><td>A designar</td></tr><tr><td>Ariquemes</td><td>Vale do Jamari</td><td><span class="badge b-green">Piloto sugerido</span></td><td>20</td><td>A designar</td></tr><tr><td>Vilhena</td><td>Cone Sul</td><td><span class="badge b-green">Piloto sugerido</span></td><td>17</td><td>A designar</td></tr><tr><td>Cacoal</td><td>Região do Café</td><td><span class="badge b-blue">Expansão</span></td><td>14</td><td>A designar</td></tr><tr><td>Guajará-Mirim</td><td>Madeira-Mamoré</td><td><span class="badge b-blue">Expansão</span></td><td>9</td><td>A designar</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="section" id="page-settings">
+   <div class="pagehead"><div><div class="eyebrow">Governança e segurança</div><h1>Configurações</h1><div class="subtitle">Parâmetros institucionais que deverão ser definidos para a versão de produção.</div></div></div>
+   <div class="grid2"><div class="card"><div class="cardhead"><h3>Perfis de acesso propostos</h3></div><div class="cardbody"><div class="statuslist"><div class="statusrow"><span>Administrador institucional – DPERO</span><span class="badge b-purple">SIAE / autorizado</span></div><div class="statusrow"><span>Operador do Núcleo</span><span class="badge b-blue">Cadastro e acompanhamento</span></div><div class="statusrow"><span>Gestor de demandas – SIAE</span><span class="badge b-blue">Visão consolidada</span></div><div class="statusrow"><span>Operador SESAU</span><span class="badge b-teal">Resposta e atualização</span></div><div class="statusrow"><span>Consulta gerencial</span><span class="badge b-gray">Dados agregados</span></div></div></div></div><div class="card"><div class="cardhead"><h3>Requisitos para implantação</h3></div><div class="cardbody"><div class="statuslist"><div class="statusrow"><span>Autenticação individual e multifator</span><span class="badge b-green">Obrigatório</span></div><div class="statusrow"><span>Controle de acesso por função</span><span class="badge b-green">Obrigatório</span></div><div class="statusrow"><span>Registro de auditoria</span><span class="badge b-green">Obrigatório</span></div><div class="statusrow"><span>Criptografia e proteção de dados</span><span class="badge b-green">Obrigatório</span></div><div class="statusrow"><span>Termo de cooperação e responsabilidades</span><span class="badge b-green">Obrigatório</span></div><div class="statusrow"><span>Integração com sistemas SESAU</span><span class="badge b-amber">A pactuar</span></div></div></div></div></div>
+   <div class="card"><div class="cardhead"><h3>Princípios de operação</h3></div><div class="cardbody"><p class="subtitle">A plataforma não substitui a regulação do SUS, não altera classificação de risco e não cria fila paralela. Sua finalidade é registrar, acompanhar, encaminhar e dar transparência às providências administrativas relativas aos assistidos da DPERO.</p><p class="subtitle">Dados de saúde são dados pessoais sensíveis. A versão institucional deverá observar a LGPD, a necessidade, a finalidade, a minimização de dados e os controles de segurança e acesso.</p></div></div>
+  </section>
+ </div>
+</main>
+</div>
+
+<div class="modalback" id="detail-modal" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h3 id="modal-title">Detalhes da demanda</h3><button class="x" onclick="closeModal()">×</button></div><div class="modalbody" id="modal-content"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const records=[
+{protocol:"SMA-2026-00128",name:"Maria das Dores (fictícia)",unit:"Ji-Paraná",type:"Consulta especializada",procedure:"Cardiologia",date:"13/11/2026",status:"Em análise na SESAU",owner:"Núcleo Ji-Paraná",note:"Solicitação encaminhada para verificação da situação regulatória."},
+{protocol:"SMA-2026-00127",name:"João da Silva (fictício)",unit:"Ariquemes",type:"Exame",procedure:"Ressonância magnética",date:"12/11/2026",status:"Pendência documental",owner:"Núcleo Ariquemes",note:"SESAU solicitou complementação do encaminhamento médico."},
+{protocol:"SMA-2026-00126",name:"Ana Pereira (fictícia)",unit:"Vilhena",type:"Cirurgia eletiva",procedure:"Ortopedia",date:"11/11/2026",status:"Agendada",owner:"Núcleo Vilhena",note:"Agendamento informado pela equipe de regulação (dado fictício)."},
+{protocol:"SMA-2026-00125",name:"Pedro Oliveira (fictício)",unit:"Cacoal",type:"Internação/transferência",procedure:"Leito de enfermaria",date:"10/11/2026",status:"Encaminhada à SESAU",owner:"Núcleo Cacoal",note:"Encaminhamento aguardando análise."},
+{protocol:"SMA-2026-00124",name:"Rosa Martins (fictícia)",unit:"Ji-Paraná",type:"Exame",procedure:"Ressonância magnética",date:"18/08/2026",status:"Em análise na SESAU",owner:"Núcleo Ji-Paraná",note:"Sem atualização recente; sugerida solicitação de informação."},
+{protocol:"SMA-2026-00123",name:"Carlos Mendes (fictício)",unit:"Guajará-Mirim",type:"Consulta especializada",procedure:"Neurologia",date:"09/11/2026",status:"Atendimento realizado",owner:"Núcleo Guajará-Mirim",note:"Assistido informou a realização do atendimento."},
+{protocol:"SMA-2026-00122",name:"Lúcia Costa (fictícia)",unit:"Ariquemes",type:"Tratamento especializado",procedure:"Oncologia",date:"08/11/2026",status:"Em triagem",owner:"Núcleo Ariquemes",note:"Aguardando conferência da documentação e identificação do fluxo competente."},
+{protocol:"SMA-2026-00121",name:"Paulo Ferreira (fictício)",unit:"Vilhena",type:"Consulta especializada",procedure:"Oftalmologia",date:"07/11/2026",status:"Encerrada",owner:"Núcleo Vilhena",note:"Demanda encerrada após orientação administrativa."}
+];
+let next=129;
+const statusClass=s=>({"Em triagem":"b-gray","Encaminhada à SESAU":"b-blue","Em análise na SESAU":"b-blue","Pendência documental":"b-red","Agendada":"b-green","Atendimento realizado":"b-green","Encerrada":"b-gray"}[s]||"b-gray");
+function badge(s){return `<span class="badge ${statusClass(s)}">${s}</span>`}
+function navigate(page){
+ document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+ document.getElementById("page-"+page).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+ const names={dashboard:"Painel geral",demands:"Demandas de saúde",new:"Nova demanda",regulation:"Regulação e filas",inbox:"Interlocução SESAU",reports:"Relatórios e indicadores",units:"Núcleos participantes",settings:"Configurações"};
+ document.getElementById("crumb").textContent=names[page];if(page==="demands")renderDemands();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+function renderDemands(){
+ const q=(document.getElementById("search-demand")?.value||"").toLowerCase();
+ const st=document.getElementById("filter-status")?.value||"",ty=document.getElementById("filter-type")?.value||"";
+ const list=records.filter(r=>(!q||[r.protocol,r.name,r.unit,r.procedure].join(" ").toLowerCase().includes(q))&&(!st||r.status===st)&&(!ty||r.type===ty));
+ document.getElementById("demand-count").textContent=list.length+" registros";
+ document.getElementById("demand-table").innerHTML=list.map(r=>`<tr><td><button class="link" onclick="showDetail('${r.protocol}')">${r.protocol}</button></td><td>${r.name}</td><td>${r.unit}</td><td>${r.type}<br><small style="color:#8190a2">${r.procedure}</small></td><td>${r.date}</td><td>${badge(r.status)}</td><td>${r.owner}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">Nenhuma demanda encontrada.</td></tr>';
+}
+function renderDashboard(){
+ document.getElementById("recent-table").innerHTML=records.slice(0,5).map(r=>`<tr><td><button class="link" onclick="showDetail('${r.protocol}')">${r.protocol}</button></td><td>${r.name}</td><td>${r.unit}</td><td>${r.procedure}</td><td>${badge(r.status)}</td><td>${r.date}</td></tr>`).join("");
+ const types=["Consulta especializada","Exame","Cirurgia eletiva","Internação/transferência","Tratamento especializado"];
+ const counts=types.map(t=>records.filter(r=>r.type===t).length);
+ document.getElementById("type-bars").innerHTML=types.map((t,i)=>`<div class="barline"><span>${t}</span><div class="bartrack"><div class="barfill" style="width:${Math.max(10,counts[i]/Math.max(...counts,1)*100)}%"></div></div><b class="barval">${counts[i]}</b></div>`).join("");
+ const sts=["Em triagem","Encaminhada à SESAU","Em análise na SESAU","Pendência documental","Agendada","Atendimento realizado","Encerrada"];
+ const dots=["","blue","blue","red","green","green",""];
+ document.getElementById("status-summary").innerHTML=sts.map((s,i)=>`<div class="statusrow"><span class="statusleft"><i class="dot ${dots[i]}"></i>${s}</span><strong>${records.filter(r=>r.status===s).length}</strong></div>`).join("");
+ document.getElementById("stat-total").textContent=128+Math.max(0,records.length-8);
+}
+function showDetail(id){
+ const r=records.find(x=>x.protocol===id);if(!r)return;
+ document.getElementById("modal-title").textContent="Demanda "+r.protocol;
+ document.getElementById("modal-content").innerHTML=`<div class="kpirow"><div class="kpi"><b>${r.unit}</b><span>Núcleo responsável</span></div><div class="kpi"><b>${r.date}</b><span>Data de registro</span></div><div class="kpi"><b>${r.type}</b><span>Tipo de serviço</span></div></div><div style="margin:17px 0"><div class="subtitle">ASSISTIDO</div><strong>${r.name}</strong><p class="subtitle">${r.procedure}</p></div><div style="margin:15px 0"><div class="subtitle">SITUAÇÃO ATUAL</div>${badge(r.status)}</div><div class="notice" style="margin-top:15px"><strong>Última movimentação:</strong> ${r.note}</div><div class="formgroup"><label>Atualizar situação (demonstração)</label><select id="detail-status">${["Em triagem","Encaminhada à SESAU","Em análise na SESAU","Pendência documental","Agendada","Atendimento realizado","Encerrada"].map(s=>`<option ${s===r.status?"selected":""}>${s}</option>`).join("")}</select></div><div class="formgroup" style="margin-top:12px"><label>Registro de acompanhamento</label><textarea id="detail-note" placeholder="Descreva a providência adotada..."></textarea></div><div class="formactions"><button class="btn" onclick="closeModal()">Fechar</button><button class="btn primary" onclick="updateRecord('${id}')">Salvar atualização</button></div>`;
+ document.getElementById("detail-modal").classList.add("open");
+}
+function updateRecord(id){const r=records.find(x=>x.protocol===id);r.status=document.getElementById("detail-status").value;const n=document.getElementById("detail-note").value.trim();if(n)r.note=n;closeModal();renderDemands();renderDashboard();toast("Atualização registrada no protótipo.");}
+function closeModal(){document.getElementById("detail-modal").classList.remove("open")}
+function saveDemand(e){
+ e.preventDefault();const name=document.getElementById("f-name").value.trim(),unit=document.getElementById("f-unit").value,type=document.getElementById("f-type").value,procedure=document.getElementById("f-procedure").value.trim(),summary=document.getElementById("f-summary").value.trim();
+ const protocol="SMA-2026-"+String(next++).padStart(5,"0");
+ records.unshift({protocol,name:name+" (demonstração)",unit,type,procedure,date:new Date().toLocaleDateString("pt-BR"),status:"Em triagem",owner:"Núcleo "+unit,note:summary});
+ e.target.reset();renderDashboard();toast("Demanda "+protocol+" cadastrada no protótipo.");navigate("demands");
+}
+let toastTimer;function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display="none",3500)}
+renderDashboard();renderDemands();
+</script>
+</body>
+</html>
